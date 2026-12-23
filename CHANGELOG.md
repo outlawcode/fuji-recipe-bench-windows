@@ -2,33 +2,73 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.4.0] — 2026-12-23
+
+### Added
+- **Darkroom Studio (`Ctrl+E`) — Dual-Engine RAW & JPEG Photo Workbench:**
+  - **Folder & Photo Ingestion:** Open an entire photo folder or single/multiple photos (`.RAF`, `.JPG`, `.JPEG`, `.HIF`, `.HEIC`, `.PNG`) via native Windows COM `IFileOpenDialog` or drag-and-drop. Includes smart **`RAW+JPG` pairing**, `.RAF` camera model header parsing (bytes `28..59`), automatic **EXIF Orientation** handling, and a bottom **Filmstrip** (`All / RAW / JPG` filters, `RAW+JPG`/`RAW`/`JPG` badges, edited dot indicator, and `←`/`→` keyboard browsing).
+  - **Phase 1 — Studio 3D LUT Engine (Offline):** Works on both `.RAF` RAW and `.JPG`/`.PNG` with no camera connected. Built around a cached 33×33×33 3D LUT + 9-stage Fujifilm color science pipeline: linear Exposure Bias (`-2..+2 EV`), Dynamic Range (`DR100/200/400`) & D-Range Priority highlight compression/shadow lift, **Highlight-Protected White Balance & R/B Shift**, 7-axis hue-selective color sculpting & sensitometric H&D film curves across all **21 Fujifilm Film Simulations**, Color Chrome & Color Chrome FX Blue, 5-point cubic-spline Highlight/Shadow tone curve, vibrance-weighted Color, Clarity, Sharpness, and organic soft-light Film Grain.
+  - **Phase 2 — Camera Native RAW Engine (USB-C WPD COM):** When a Fujifilm camera is connected in `USB RAW CONV. / BACKUP RESTORE` mode and a compatible `.RAF` is selected, switches to **Camera RAW** to upload `.RAF` bytes via `0x900C`/`0x900D` (cached by path for fast re-renders), patch the 632-byte `0xD185` profile (`WBShootCond = 2`), trigger `0xD183`, poll & download the authentic Fujifilm X-Processor JPEG (`0x1007`/`0x1008`/`0x1009`), and perform mandatory `DeleteObject` (`0x100B`) buffer cleanup.
+  - **Interactive Controls & Export:** Image-locked **Before / After** split slider, Quick Apply from `C1–CN` Workbench slots, Collections (`.fujipack`), or the full 3-column visual **Recipe Library** picker, **Send to C#** / **Save Recipe**, single **Export…** (native Save As dialog preserving EXIF), and **Batch Export** (native folder picker + live progress bar).
+- **Built-In In-App Auto-Updater:**
+  - Automatically checks for new stable Windows releases ~2 seconds after launch (silent when up-to-date or offline), plus manual **`Updates`** / **`Check for Updates…`** in the bottom telemetry bar and About modal.
+  - Primary zero-rate-limit feed at `https://outlawcode.github.io/fuji-recipe-bench/releases.json` (`win` object) with automatic fallback to `https://api.github.com/repos/outlawcode/fuji-recipe-bench-windows/releases/latest` (including `SHA256SUMS.txt` / digest lookup).
+  - Strict SemVer comparison (strips `v` prefix, multi-digit numeric ordering, skips drafts & prereleases), HTTPS-only host allowlist (`github.com` & `*.githubusercontent.com`, enforced across redirects), streaming download to `%TEMP%` with real-time progress, and mandatory **SHA-256 checksum verification** before execution (mismatched files are deleted immediately).
+  - Automatically detects **Installed** (`Setup.exe` / `.msi`) vs **Portable** (`Portable.exe`) runtime: launches the verified `Setup.exe` installer for installed builds, or atomically swaps and relaunches the new `Portable.exe` (with `.old` backup and cleanup on next launch).
+  - Fujifilm-styled gold **`UPDATE vX.Y`** bottom-bar pill (respecting persisted **Skip vX.Y** preference) and full **Software Update** modal (`vCurrent → vLatest`, file size, release notes, download progress bar, `Update & Relaunch`, `Release Page`, `Skip`, `Later`).
+
+### Changed
+- Updated Quick Manual (`Help`) with dedicated sections for **Darkroom Studio** (`07`) and **Built-In In-App Auto-Updater** (`08`).
+- Updated About modal with **`Check for Updates…`** button and version `2.4`.
+- Updated Fujifilm-styled NSIS installer banners (`nsis-sidebar.bmp`, `nsis-header.bmp`) to `v2.4.0`.
+- Added startup React `ErrorBoundary`, Vite dependency pre-bundling, and explicit loading/error fallback UI for resilient WebView2 startup.
+
+### Testing
+- Expanded Rust unit test suite to **27/27 passing tests** (adding tests for Darkroom 3D LUT & EXIF preservation, `0x900C`/`0xD185` Camera RAW profile encoding, SemVer comparison, HTTPS host allowlist, `SHA256SUMS.txt` parser, and Installed/Portable asset selection).
+
+---
+
 ## [2.3.0] — 2026-12-23
 
-### Highlights
-- **Cloudflare R2 Hosted Catalog & 3-Tier Offline Fallback:**
-  - Instant `0ms` offline startup from local cache or bundled database (1,034 recipes, 632 color signatures, Featured Packs).
-  - Silent background sync against Cloudflare R2 (`5s` timeout, SHA-256 verified before atomic replacement), plus manual sync button on the bottom telemetry bar.
-  - Resilient sample photo loading: prioritizes fast R2 `640px` thumbnails (Library) and `1400px` full-res images (Viewfinder/Lightbox), automatically falls back to original author URLs, and caches downloaded photos locally (`%LOCALAPPDATA%\FujiRecipeBench\Photos`) for 100% offline repeat viewing.
+### Added
+- **Self-Hosted Cloudflare R2 Catalog & 3-Tier Offline Fallback:**
+  - Instant `0ms` offline startup from local cache (`%LOCALAPPDATA%\FujiRecipeBench\CatalogCache`) or bundled offline snapshot (`recipes_db.json`, `color_index.json`, `featured_packs.json`).
+  - Silent background sync against `manifest.json` (5-second timeout) with strict **SHA-256 verification** before atomic cache replacement, plus manual R2 sync control in the bottom telemetry bar.
+  - Resilient `ResilientImage` loader prioritizing R2 `640px` thumbnails (Library grid) and `1400px` full-res images (Viewfinder & Lightbox) with automatic fallback to original author URLs and local disk caching (`%LOCALAPPDATA%\FujiRecipeBench\Photos`).
 - **Collections / Shop Mode (`.fujipack`):**
-  - Create, edit, organize, import, and export cross-platform `.fujipack` collections (`Documents\FujiRecipeBench\Collections\`), 100% compatible with the macOS edition.
-  - Dedicated **New Collection** modal, Shop/Author branding, Target Camera Body adaptation, and **R2 Featured Packs** starter templates.
-  - **Clone-on-Add** independent slot editing (name, notes, and every Film/WB/Tone/Detail setting), visual **Add from Library** photo picker, **Camera Compatibility Notice** before loading to Workbench, and native Windows **Save As** dialog when exporting `.fujipack`.
+  - Cross-platform `.fujipack` (`schemaVersion: 1`) storage in `%USERPROFILE%\Documents\FujiRecipeBench\Collections\`, 100% interchangeable with the macOS edition.
+  - Dedicated **New Collection** modal, Shop/Author metadata, Target Camera Body selector (auto-adapting slot counts 4/6/7 and clamping unsupported Film Simulations), and synced **R2 Featured Packs** templates.
+  - **Clone-on-Add** independent slot editing (name, notes, and every Film/WB/Tone/Detail parameter), reorder Up/Down, full visual **Recipe Library** picker modal with photos, and **Camera Compatibility Notice** before loading to Workbench.
+  - Native Windows **Save As** file dialog (`GetSaveFileNameW`) for exporting `.fujipack` files and seamless cross-platform `.fujipack` import.
 - **Photo-to-Recipe Analyzer (`Ctrl+I`):**
-  - Upload or drag-and-drop **JPEG, JPG, Fujifilm RAF, HIF/HEIC, PNG, WebP, or TIFF** photos with a live analysis loading overlay.
-  - **Tier 1 (Exact Fujifilm MakerNotes EXIF):** Decodes Fujifilm MakerNote tags offline and matches against all 1,034 recipes with exact parameter diffs (`≥92%` Matched, `70–91%` Close Match, `<70%` Unique).
-  - **Tier 2 (22-Float Offline Visual Color Matcher):** When EXIF is stripped (Instagram/web photos), computes an offline 22-float color/contrast/grain/hue signature, matches against 632 indexed recipes, and synthesizes an editable **`VISUAL ESTIMATE (NO FUJIFILM EXIF)`** recipe.
-  - Save analyzed recipes directly to a Workbench slot (`C#`), **My Library**, or any **Collection**.
+  - Supports **JPEG, JPG, Fujifilm RAF** (reads embedded JPEG preview at RAF byte offset 84), **HIF/HEIC, PNG, WebP, and TIFF** with full loading progress overlay.
+  - **Tier 1 — Native Fujifilm MakerNotes EXIF Parser:** Offline decoding of Fujifilm MakerNote tags (`0x1401` FilmMode, `0x1003` Saturation/Mono/Acros, `0x1001` Sharpness, `0x100E` High ISO NR, `0x1041`/`0x1040` Highlight/Shadow, `0x100F` Clarity, `0x1047`/`0x104C` Grain, `0x1048`/`0x104E` Color Chrome & FX Blue, `0x1400`/`0x1402`/`0x1403` DR, `0x1443`/`0x1444` DRP, `0x1002`/`0x1005` WB/Kelvin, `0x100A` WB Shift) with 0–100 weighted parameter scoring (`≥92%` Matched, `70–91%` Close Match, `<70%` Unique).
+  - **Tier 2 — Offline 22-Float Visual Color Matcher:** Matches EXIF-stripped web/Instagram photos against 632 indexed recipe color signatures and synthesizes an editable **`VISUAL ESTIMATE (NO FUJIFILM EXIF)`** recipe.
+  - 1-click **Apply to Slot C#**, **Save to My Library** (browsable/deletable in Recipe Library), or **Add to Collection**.
+- **Safety Confirmations:** Reusable confirmation modal (`ConfirmModal`) on every delete action (deleting a Collection, removing a Pack slot, or deleting a custom recipe from My Library).
 
-### UI, Polish & Security
-- Moved **Library**, **Collections**, and **Photo → Recipe** tools to the top bar beside the camera selector.
-- Added confirmation modals on every delete action (Collections, Pack slots, and My Library custom recipes).
-- Expanded **Quick Manual (`Help`)** with full documentation for R2 Catalog, Collections/Shop Mode, and Photo-to-Recipe Analyzer.
-- Fixed recipe slot text contrast, added 18×18 subtle grid lines to the WB Shift matrix, fixed Recipe Library card layout & tab scroll-to-top, and updated the Fujifilm NSIS installer artwork to `v2.3.0`.
-- Hardened external link opening with direct Win32 `ShellExecuteW` + strict URL validation, tightened CSP, and bounded WPD USB read buffers.
+### Changed
+- Moved **Library**, **Collections**, and **Photo → Recipe** buttons to the top machined deck right next to the camera selector for instant single-click access.
+- Expanded Quick Manual (`Help`) with dedicated sections covering R2 Catalog, Collections/Shop Mode, and Photo-to-Recipe Analyzer.
+- Updated Fujifilm-styled NSIS installer banners (`nsis-sidebar.bmp`, `nsis-header.bmp`) to `v2.3.0`.
+
+### Fixed
+- Fixed dark/unreadable recipe slot text on Windows WebView2 dark theme (`color-scheme: dark`, button color inheritance).
+- Added crisp 18×18 subtle grid lines (`-9..+9` with ±3/±6 major ticks) to the WB Shift color matrix.
+- Fixed Recipe Library 3-column grid card collapse inside scrollable modal containers and added automatic scroll-to-top when switching category tabs or filters.
+
+### Security
+- Replaced `cmd /C start` in `open_external_url` with direct Win32 **`ShellExecuteW`** + strict URL validation (eliminating shell command injection).
+- Tightened Content Security Policy (`object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'`).
+- Added null-pointer guard and 16 MB read buffer cap in WPD USB transport and path-traversal sanitization on `.fujipack` IDs.
 
 ---
 
 ## [2.2.0] — 2026-12-23
 
-- Initial native Windows 10/11 x64 release (Rust + Tauri v2 + native Windows Portable Devices WPD USB-C PTP transport, zero third-party drivers, zero VC++ Redistributable DLLs).
-- 21 Fujifilm camera profiles (`X-T6` → `X-Pro3`, `X-E5`, `GFX`, `Universal (Auto)`), 21 Film Simulations, 1,034 recipes (632 with real sample photos), automatic atomic JSON + `.DAT` backups, and custom Fujifilm-styled NSIS (`.exe`), MSI (`.msi`), and Portable `.exe` packages.
+### Added
+- Initial native Windows 10/11 release built with **Rust + Tauri v2** and native **Windows Portable Devices (`WPD`)** COM USB-C PTP transport (zero Zadig/WinUSB drivers).
+- 21 Fujifilm camera profiles (`X-T6` through `X-Pro3`, `X-E5`, `GFX`, `Universal (Auto)`) and 21 Film Simulations.
+- Direct `C1–CN` bank read/write with `0xD16E` USB mode safety guard, strict firmware write order, 100% readback verification, and automatic atomic JSON + `.DAT` backups.
+- 1,034 bundled community recipes (632 with real sample photos), tactile rotary dials, Focus Lever joystick, and Lightbox zoom.
+- Custom Fujifilm hardware-styled NSIS (`.exe`), MSI (`.msi`), and standalone portable `.exe` builds with zero third-party DLL dependencies.
