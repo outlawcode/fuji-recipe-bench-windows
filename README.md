@@ -1,15 +1,21 @@
+<p>
+  <img src="AppIcon.png" width="76" alt="Fuji Recipe Bench Icon" />
+</p>
+
 # Fuji Recipe Bench (Windows)
 
 Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on Windows 10/11.
 
 [![Downloads](https://img.shields.io/github/downloads/outlawcode/fuji-recipe-bench-windows/total?style=flat-square&color=D42E25&label=Downloads)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases)
 [![Latest Release](https://img.shields.io/github/v/release/outlawcode/fuji-recipe-bench-windows?style=flat-square&color=222428&label=Version)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest)
-![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64%20(Native%20WPD)-595C63?style=flat-square)
-[![macOS Edition](https://img.shields.io/badge/macOS-Also%20Available-222428?style=flat-square)](https://github.com/outlawcode/fuji-recipe-bench)
+![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64%20(Native%20WPD)-595C63?style=flat-square&logo=windows&logoColor=white)
+[![macOS Edition](https://img.shields.io/badge/macOS-14%2B%20Universal%20Edition-222428?style=flat-square&logo=apple&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench)
 
 **[Download Fuji Recipe Bench v2.2.0 Installer (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Setup.exe)** — 1.44 MB Native Windows Installer (No Admin Required, Zero USB Drivers)
 
 *Other formats:* [Windows MSI Installer (.msi)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64.msi) (2.09 MB) • [Portable Executable (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.2.0-Windows-x64-Portable.exe) (4.07 MB) • [SHA-256 Checksums](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt)
+
+> **Looking for macOS?** Download the native macOS 14+ Universal edition (Apple Silicon & Intel): **[outlawcode/fuji-recipe-bench](https://github.com/outlawcode/fuji-recipe-bench)**
 
 ![Fuji Recipe Bench Windows Preview](Fuji-Recipe-Bench-Windows-Preview.png)
 
