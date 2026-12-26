@@ -2,6 +2,25 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.4.2] — 2026-12-26
+
+### Added
+- **Darkroom Lossless 16-bit RGB TIFF Export (`JPG | TIFF 16b`):**
+  - Added an export format toggle (`JPG` vs `TIFF 16b`, defaulting to `JPG`) right in the Darkroom Studio toolbar.
+  - Enabled in **Studio LUT** mode; automatically locked to **JPG** in **Camera RAW** USB mode (since Fujifilm bodies output JPEG directly from the X-Processor).
+  - Full `f32` 9-stage Studio LUT pipeline outputs directly into 16-bit unsigned RGB (`colortype::RGB16`) encoded as lossless LZW-compressed `.tiff` (with Horizontal predictor) for both single **`Export…`** and **`Batch Export`**.
+- **Load Any Backup File (`Ctrl+Shift+O`):**
+  - Added **`Load backup file…`** to both the **Custom Banks `•••` menu** (left Custom Dial rail) and the **top deck `•••` menu**, plus global keyboard shortcut **`Ctrl+Shift+O`**.
+  - Opens a native Windows `.json` file picker (`GetOpenFileNameW`) defaulting to `Documents\FujiRecipeBench\Backups\`, parses `CameraBackupBundle`, loads all backed-up custom slots into the Workbench, persists state, and displays a confirmation toast notification.
+
+### Changed
+- Updated Quick Manual (`Help`) sections `07` (Darkroom Studio) and `09` (Automatic Backups & Safety), About modal (`VERSION 2.4.2`), and Fujifilm NSIS installer artwork (`v2.4.2`).
+
+### Testing
+- Expanded Rust unit test suite to **29/29 passing tests** (`0 warnings`), adding roundtrip lossless verification for 16-bit LZW RGB TIFF encoding (`tiff16_lossless_lzw_encodes_and_roundtrips_16bit_rgb`) and `CameraBackupBundle` restore parsing (`parse_backup_bundle_restores_all_slots_and_profile`).
+
+---
+
 ## [2.4.0] — 2026-12-23
 
 ### Added
