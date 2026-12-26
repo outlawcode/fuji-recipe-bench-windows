@@ -2,6 +2,19 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.4.3] — 2026-12-26
+
+### Fixed
+- **Recipe Library Import & Dynamic Range Preservation:**
+  - Manually applying any recipe from the **Recipe Library** now always invokes `materialize_library_recipe` (`clean_sharp_no_lag = false`), preserving 100% of the recipe's original settings (`DR400`/`DR200`/`Auto`, Grain, Clarity, Sharpness, High ISO NR) and only clamping settings unsupported by the selected camera profile.
+  - Verified **Clean / No-Lag Random** (`materialize` with `clean_sharp_no_lag = true`) never overrides `dynamic_range` (since `DR200`/`DR400` does not cause shutter lag; only Clarity does).
+  - Changed the default value of `clean_sharp_no_lag_filter` from `true` to `false` (and default initial slots to `clean_sharp_no_lag = false`).
+
+### Testing
+- Expanded Rust unit test suite to **30/30 passing tests** (`0 warnings`), adding `dr400_is_preserved_in_manual_import_and_no_lag_random_modes` to verify `DR400` preservation in both manual import and no-lag random modes.
+
+---
+
 ## [2.4.2] — 2026-12-26
 
 ### Added

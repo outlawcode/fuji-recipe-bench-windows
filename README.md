@@ -11,9 +11,9 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 ![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64%20(Native%20WPD)-595C63?style=flat-square&logo=windows&logoColor=white)
 [![macOS Edition](https://img.shields.io/badge/macOS-14%2B%20Universal%20Edition-222428?style=flat-square&logo=apple&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench)
 
-**[Download Fuji Recipe Bench v2.4.2 Installer (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe)** — 2.14 MB Native Windows Installer (No Admin Required, Zero USB Drivers)
+**[Download Fuji Recipe Bench v2.4.3 Installer (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe)** — 2.14 MB Native Windows Installer (No Admin Required, Zero USB Drivers)
 
-*Other formats:* [Windows MSI Installer (.msi)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.2-Windows-x64.msi) (3.04 MB) • [Portable Executable (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.2-Windows-x64-Portable.exe) (6.34 MB) • [SHA-256 Checksums](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) • [Changelog](CHANGELOG.md)
+*Other formats:* [Windows MSI Installer (.msi)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.3-Windows-x64.msi) (3.04 MB) • [Portable Executable (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.4.3-Windows-x64-Portable.exe) (6.34 MB) • [SHA-256 Checksums](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) • [Changelog](CHANGELOG.md)
 
 > **Looking for macOS?** Download the native macOS 14+ Universal edition (Apple Silicon & Intel): **[outlawcode/fuji-recipe-bench](https://github.com/outlawcode/fuji-recipe-bench)**
 
@@ -37,7 +37,7 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
   - **Tier 2 (22-Float Offline Visual Color Matcher):** For EXIF-stripped web/Instagram photos, computes a 22-float color/contrast/grain/hue signature offline against 632 indexed recipes and synthesizes an editable **Visual Estimate** recipe.
 - **Universal Fujifilm Support:** Supports X-Trans IV, V, VI & GFX cameras (from X-Pro3 & X100V up to X100VI, X-T5, X-T6, X-S20, X-M5, and GFX bodies), automatically adapting slot counts (`C1–C4`, `C1–C6`, `C1–C7`, or higher) and supported Film Simulations.
 - **1,000+ Community Recipes & Real Sample Photos:** Browse 1,034 recipes (plus your own **My Library** saved recipes) including 630+ entries with real photographs shot on Fujifilm cameras. Swipe horizontally on trackpad/mouse (or `Shift + Scroll`) to flip multiple sample shots, or zoom in with double-click, `Ctrl + Scroll`, or the high-res Lightbox.
-- **Zero-Lag Filter (`Clean / No-Lag Random`):** Optional filter keeps Grain Off and Clarity at `0` to prevent the ~1-second *"STORING…"* pause on X-Trans IV/V bodies.
+- **Zero-Lag Filter (`Clean / No-Lag Random`):** Optional filter (off by default) keeps Grain Off and Clarity at `0` during randomization to prevent the ~1-second *"STORING…"* pause on X-Trans IV/V bodies while preserving `DR200`/`DR400`. Manually applying recipes from the Library always preserves 100% of their original settings.
 - **Tactile Hardware Controls:** Rotary Custom Bank & Highlight/Shadow dials, 18×18 White Balance Shift matrix with 8-way Focus Lever joystick (`R / B`), and knurled command thumbwheels.
 - **Automatic Backups & Load Any Backup File (`Ctrl+Shift+O`) *(New in v2.4.2)*:** Automatically archives your existing `C1–CN` banks (`.json`) and full camera settings (`.DAT`) atomically to `Documents\FujiRecipeBench\Backups\` before sending changes — and restore any saved `CameraBackupBundle` `.json` into the Workbench anytime via **`Load backup file…`** (`Ctrl+Shift+O`, Custom Banks `•••` menu, or top menu).
 - **Lightweight Native Rust + Tauri v2 App:** ~2.14 MB installer, zero third-party DLL or Visual C++ Redistributable dependencies, uses Windows 10/11 built-in Edge WebView2.
@@ -71,13 +71,13 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest) *(or use the `.msi` installer / standalone `-Portable.exe` if you prefer not to install)*.
+1. Download **`Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest) *(or use the `.msi` installer / standalone `-Portable.exe` if you prefer not to install)*.
 2. Run the setup wizard — installs for your current user with **no Administrator rights required** and **no extra runtimes to install** (Windows 10/11 includes WebView2; older Windows 10 systems will automatically fetch it during setup).
 3. **First launch on Windows (SmartScreen):** Because this independent release is not signed with a commercial Authenticode certificate yet, Windows Defender SmartScreen may display *"Windows protected your PC"* on the first run:
    - Click **More info** → **Run anyway**.
    - You can verify the integrity of your download against [`SHA256SUMS.txt`](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) in PowerShell:
      ```powershell
-     Get-FileHash .\Fuji-Recipe-Bench-2.4.2-Windows-x64-Setup.exe -Algorithm SHA256
+     Get-FileHash .\Fuji-Recipe-Bench-2.4.3-Windows-x64-Setup.exe -Algorithm SHA256
      ```
 
 ---
