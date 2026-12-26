@@ -2,6 +2,29 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.5.0] — 2026-12-26
+
+### Added
+- **Perceptual OKLab Reference Look Engine (`ReferenceLookProfile`):**
+  - Extracts a compact cross-platform profile from any photograph (`160×160` sRGB → OKLab): 17 lightness quantiles (`lQuantiles`, trimming 1% endpoints), `meanL`/`stdL`, global `(a, b)`, 3 percentile-weighted luminance zone chromaticity stats (`shadows` `p < 0.48`, `midtones`, `highlights` `p > 0.52`), `meanSaturation`, and `recommendedEV` (`[-2.0, +2.0]`, rounded to 1/3 stops).
+  - Builds a 33×33×33 3D LUT transferring monotonic smoothed luminance (`matchTone`) and damped per-zone OKLab `(a, b)` chromaticity with constant-lightness soft gamut compression and continuous `strength` (`0..1`) blending.
+- **Upgraded Photo → Recipe Analyzer:**
+  - Calibrates `DR`, `Highlight`, `Shadow`, full-range `WB / Kelvin / R / B (-9..+9)`, `Color`, and `recommendedEV` directly from OKLab perceptual statistics.
+  - Added an editable **Camera EV** control (`-2.0` to `+2.0` in 1/3-stop steps), inline **Kelvin** control when `White Balance = Kelvin`, and a **`REF LOOK SAVED FOR DARKROOM`** badge.
+  - User-saved `CuratedRecipe` entries in **My Library** now store optional `recommendedEV` + `referenceLook` (displayed with a gold `REF LOOK` chip and thumbnail in Recipe Library).
+- **Darkroom `MATCH REFERENCE LOOK` Panel:**
+  - Added **`Pick Ref…`** / **`Clear`**, reference thumbnail preview with `Rec EV` indicator, **`Ref Look (Exact)`** vs **`Fuji Recipe Only`** mode switcher, **`Match Strength (0–100%)`** slider, and **`Match Darkness / Exposure & Contrast`** checkbox (`matchTone`).
+  - Automatically loads and activates **`Ref Look (Exact)`** when applying any saved recipe that carries a `referenceLook` profile.
+  - Consistently applies the OKLab Reference Look 3D LUT across live preview, EXIF-preserving JPEG export, lossless 16-bit RGB TIFF export, and Batch Export.
+
+### Changed
+- Updated Quick Manual (`Help`) sections `06` & `07`, About modal (`VERSION 2.5.0`), and Fujifilm NSIS installer artwork (`v2.5.0`).
+
+### Testing
+- Expanded Rust unit test suite to **35/35 passing tests** (`0 warnings`), adding tests for OKLab roundtrip & soft gamut compression, 17-quantile / 3-zone / 1/3-stop EV profile extraction, monotonic 33×33×33 3D LUT tone & chromaticity transfer, OKLab visual recipe calibration, and Darkroom Reference Look pipeline + `CuratedRecipe` JSON serialization (`recommendedEV` & `referenceLook`).
+
+---
+
 ## [2.4.3] — 2026-12-26
 
 ### Fixed
