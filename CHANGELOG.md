@@ -2,6 +2,18 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.6.1] — 2027-01-01
+
+### Fixed
+- **Zero-`cmd` Native Win32 In-App Update Handoff:**
+  - Eliminated the helper `.cmd` batch script and `tasklist | find /I "<PID>"` pipeline launched with `CREATE_NO_WINDOW | DETACHED_PROCESS`, which could cause `find.exe` to hang indefinitely in Task Manager when hitting **Update & Relaunch**.
+  - Replaced update handoff with a native GUI-subsystem helper (`--fuji-apply-update`) using Win32 kernel `OpenProcess(SYNCHRONIZE)` + `WaitForSingleObject` synchronization and direct `ShellExecuteW` launching (`Setup.exe` / `.msi`), cross-drive-safe atomic Portable `.exe` swap + rollback, and guaranteed process teardown fallback.
+
+### Testing
+- Expanded Rust unit test suite to **41/41 passing tests** (`0 warnings`), adding tests for native updater helper CLI parsing (including paths with spaces), atomic Portable file swap & `.old` backup creation, and automatic `.old` rollback when replacement fails.
+
+---
+
 ## [2.6.0] — 2026-12-31
 
 ### Added
