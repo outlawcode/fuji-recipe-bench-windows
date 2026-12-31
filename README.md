@@ -11,9 +11,9 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 ![Platform](https://img.shields.io/badge/Windows-10%2F11%20x64%20(Native%20WPD)-595C63?style=flat-square&logo=windows&logoColor=white)
 [![macOS Edition](https://img.shields.io/badge/macOS-14%2B%20Universal%20Edition-222428?style=flat-square&logo=apple&logoColor=white)](https://github.com/outlawcode/fuji-recipe-bench)
 
-**[Download Fuji Recipe Bench v2.5.0 Installer (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.5.0-Windows-x64-Setup.exe)** — 2.17 MB Native Windows Installer (No Admin Required, Zero USB Drivers)
+**[Download Fuji Recipe Bench v2.6.0 Installer (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.6.0-Windows-x64-Setup.exe)** — 2.2 MB Native Windows Installer (No Admin Required, Zero USB Drivers)
 
-*Other formats:* [Windows MSI Installer (.msi)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.5.0-Windows-x64.msi) (3.08 MB) • [Portable Executable (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.5.0-Windows-x64-Portable.exe) (6.42 MB) • [SHA-256 Checksums](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) • [Changelog](CHANGELOG.md)
+*Other formats:* [Windows MSI Installer (.msi)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.6.0-Windows-x64.msi) (3.0 MB) • [Portable Executable (.exe)](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/Fuji-Recipe-Bench-2.6.0-Windows-x64-Portable.exe) (6.5 MB) • [SHA-256 Checksums](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) • [Changelog](CHANGELOG.md)
 
 > **Looking for macOS?** Download the native macOS 14+ Universal edition (Apple Silicon & Intel): **[outlawcode/fuji-recipe-bench](https://github.com/outlawcode/fuji-recipe-bench)**
 
@@ -27,8 +27,10 @@ Direct USB-C custom film recipe workbench for Fujifilm X-Series & GFX cameras on
 - **Perceptual OKLab Reference Look Engine & Darkroom `MATCH REFERENCE LOOK` *(New in v2.5.0)*:**
   - Extracts a compact perceptual OKLab profile (`ReferenceLookProfile`, `160×160` sRGB → OKLab) with 17 lightness quantiles, 3 percentile-weighted luminance zones (shadows, midtones, highlights), chromaticity stats, and 1/3-stop `recommendedEV` (`[-2.0, +2.0]`).
   - Pick any reference photo in Darkroom (`Pick Ref…`) or apply a saved **My Library** recipe carrying a `referenceLook` to auto-activate **`Ref Look (Exact)`** — switch cleanly between **`Ref Look (Exact)`** and **`Fuji Recipe Only`**, tune **Match Strength (0–100%)**, and toggle **Match Darkness / Exposure & Contrast** across live preview, JPEG, 16-bit TIFF, and Batch Export.
-- **Darkroom Studio (`Ctrl+E`) — Dual-Engine RAW & JPEG Photo Workbench:**
-  - Open an entire photo folder or single/multiple Fujifilm RAW (`.RAF`), JPEG, HIF/HEIC, or PNG photos with smart **`RAW+JPG` pairing**, automatic EXIF orientation, bottom **Filmstrip** (`All / RAW / JPG`), and an interactive **Before / After** split slider.
+- **Darkroom Studio (`Ctrl+E`) — Dual-Engine RAW & JPEG Culling Workbench *(Upgraded in v2.6.0)*:**
+  - **Persistent, Resizable & Expandable Workspace:** Never closes or wipes your loaded folder on accidental outside clicks; drag edges/corner to resize or click **Expand (`⛶`)** to fill the window, with one-click **Reopen Last Folder** across restarts.
+  - **Contact Sheet Grid View (`G`) & 400% Zoom / Pan:** Switch between **Loupe + Collapsible Filmstrip** and a responsive multi-column **Grid View** (`S / M / L` density), and zoom/pan up to 400% across both single photos and **Before / After** split comparisons.
+  - **Photo Picks (`★`), Persistent Export Badges & Selective Multi-Export:** Flag keepers (`P`), filter by **★ Picks** or **Unexported**, see persistent **`✓ JPG` / `✓ TIF` / `✓ JPG·TIF`** badges across sessions, and select specific shots (`Ctrl` / `Shift`-click) for **Export Selected (N)…** or **Export ★ Picks…** — plus a **`♥ Favs`** Quick Apply tab for your pinned favorite recipes.
   - **Studio 3D LUT Engine (Offline):** 33×33×33 3D LUT + 9-stage Fujifilm color science pipeline (highlight-protected White Balance & R/B Shift, 7-axis hue-selective color sculpting & film curves for all **21 Film Simulations**, Color Chrome, FX Blue, Highlight/Shadow tone curve, Clarity, Sharpness, and organic soft-light Grain) — works instantly offline on both `.RAF` and `.JPG`.
   - **Camera Native RAW Engine (USB-C WPD COM):** Connect your Fujifilm body in `USB RAW CONV. / BACKUP RESTORE` mode and switch to **Camera RAW** to upload `.RAF` files directly to the camera's own X-Processor (`0x900C`/`0x900D`/`0xD185`/`0xD183`) for 100% authentic in-camera JPEGs.
   - Apply recipes from `C1–CN`, Collections, or the 1,034-recipe Library, send tuned looks back to `C1–CN` or My Library, and export full-resolution photos (single **Export…** or **Batch Export**) as either EXIF-preserving **JPEG** or lossless **16-bit RGB TIFF (`JPG | TIFF 16b`, LZW compressed)** (locked to JPEG in Camera RAW USB mode).
@@ -74,13 +76,13 @@ Works with Fujifilm X-Series & GFX bodies that support `USB RAW CONV. / BACKUP R
 
 ## Installation
 
-1. Download **`Fuji-Recipe-Bench-2.5.0-Windows-x64-Setup.exe`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest) *(or use the `.msi` installer / standalone `-Portable.exe` if you prefer not to install)*.
+1. Download **`Fuji-Recipe-Bench-2.6.0-Windows-x64-Setup.exe`** from the [Latest Release](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest) *(or use the `.msi` installer / standalone `-Portable.exe` if you prefer not to install)*.
 2. Run the setup wizard — installs for your current user with **no Administrator rights required** and **no extra runtimes to install** (Windows 10/11 includes WebView2; older Windows 10 systems will automatically fetch it during setup).
 3. **First launch on Windows (SmartScreen):** Because this independent release is not signed with a commercial Authenticode certificate yet, Windows Defender SmartScreen may display *"Windows protected your PC"* on the first run:
    - Click **More info** → **Run anyway**.
    - You can verify the integrity of your download against [`SHA256SUMS.txt`](https://github.com/outlawcode/fuji-recipe-bench-windows/releases/latest/download/SHA256SUMS.txt) in PowerShell:
      ```powershell
-     Get-FileHash .\Fuji-Recipe-Bench-2.5.0-Windows-x64-Setup.exe -Algorithm SHA256
+     Get-FileHash .\Fuji-Recipe-Bench-2.6.0-Windows-x64-Setup.exe -Algorithm SHA256
      ```
 
 ---

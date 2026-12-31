@@ -2,6 +2,29 @@
 
 All notable changes to **Fuji Recipe Bench (Windows)** are documented in this file.
 
+## [2.6.0] — 2026-12-31
+
+### Added
+- **Persistent, Resizable & Expandable Darkroom Workspace:**
+  - Removed outside-backdrop click dismissal and Escape-close on Darkroom so an accidental click outside the panel never closes Darkroom or wipes your loaded shoot folder.
+  - Darkroom stays alive in memory when hidden (`Close` / `Ctrl+E`) and remembers your last opened folder on disk for one-click **Reopen "<Folder>"** across app restarts.
+  - Added drag-to-resize edges/corner (`1020×660` up to full window, persisted across launches) plus a one-click **Expand / Maximize (`⛶`)** button in the Darkroom toolbar.
+- **Contact Sheet Gallery / Grid View (`G`):**
+  - Switch between **Loupe + Collapsible Filmstrip** and a responsive multi-column **Grid View** (`S / M / L` thumbnail density, parallel chunked thumbnail loading) — double-click any photo (or press `Enter`) to jump straight into Loupe.
+- **Photo Zoom & Pan (`100%–400%`):**
+  - Double-click, `Ctrl + Mouse Wheel`, or use the floating `- / 100% / + / Fit` controls to zoom up to `400%` and drag-to-pan across both single-image and **Before / After** split views.
+- **Photo Picks (`★`), Persistent Export Checkmarks & Selective Multi-Export:**
+  - Flag keeper shots with `★ Pick` (`P` shortcut or thumbnail star) and filter by **★ Picks** and/or **Unexported**.
+  - Persistent **`✓ JPG` / `✓ TIF` / `✓ JPG·TIF`** badges stored in `Documents\FujiRecipeBench\Darkroom\photo_history.json` across sessions (with recipe & timestamp tooltips).
+  - Multi-select specific shots (`Ctrl`-click, `Shift`-click range, or thumbnail checkboxes / `X` shortcut) for **`Export Selected (N)…`**, **`Apply Current Look to N Selected`**, or **`Export ★ Picks…`**.
+- **Favorite Recipes (`♥ Favorites`):**
+  - Pin favorite recipes with `♥` across the Recipe Library, Collections picker, and Darkroom's new **`♥ Favs`** Quick Apply tab (persisted in `Documents\FujiRecipeBench\favorite_recipes.json`).
+
+### Testing
+- Expanded Rust unit test suite to **38/38 passing tests** (`0 warnings`), adding tests for cross-session `DarkroomHistoryStore` Picks & combined `JPG`/`TIFF16` export badges, Pick-preserving LRU eviction, and `FavoriteRecipesStore`.
+
+---
+
 ## [2.5.0] — 2026-12-26
 
 ### Added
